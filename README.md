@@ -11,7 +11,7 @@ Lingua is an [Ruby][0] wrapper for the [Rust][1] [lingua][2] crate with [magnus]
 
 Install the gem and add to the application's Gemfile by executing:
 
-    $ bundle add lingua_rb
+    $ bundle add lingua_rb --require lingua
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
