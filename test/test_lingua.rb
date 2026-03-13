@@ -66,4 +66,20 @@ class TestLingua < Minitest::Test
       is_low_accuracy_mode_enabled: true
     )
   end
+
+  def test_detect_single_returns_true_for_matching_language
+    assert Lingua.detect_single("this is definitely written in the English language", "English")
+  end
+
+  def test_detect_single_returns_false_for_non_matching_language
+    refute Lingua.detect_single("你好，我来自中国，这是中文文本", "English")
+  end
+
+  def test_detect_single_returns_false_for_non_matching_language_japanese
+    assert Lingua.detect_single("你好，我来自中国，这是中文文本", "Japanese")
+  end
+
+  def test_detect_single_returns_false_for_invalid_language
+    refute Lingua.detect_single("this is definitely English", "InvalidLanguage")
+  end
 end

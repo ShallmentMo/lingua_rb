@@ -3,6 +3,15 @@ use std::str::FromStr;
 use lingua::{Language, LanguageDetector, LanguageDetectorBuilder};
 use magnus::{function, prelude::*, Error, Ruby, Symbol};
 
+fn detect_single(text: String, language: String) -> bool {
+    let target = match Language::from_str(&language) {
+        Ok(lang) => lang,
+        Err(_) => return false,
+    };
+    let detector = LanguageDetectorBuilder::from_languages(&[target]).build();
+    detector.detect_language_of(&text).is_some()
+}
+
 fn detect(arguments: magnus::RArray) -> Option<String> {
     match arguments.len() {
         1 => {
@@ -79,5 +88,6 @@ fn detect(arguments: magnus::RArray) -> Option<String> {
 fn init(ruby: &Ruby) -> Result<(), Error> {
     let module = ruby.define_module("Lingua")?;
     module.define_singleton_method("detect", function!(detect, -2))?;
+    module.define_singleton_method("detect_single", function!(detect_single, 2))?;
     Ok(())
 }
